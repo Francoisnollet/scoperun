@@ -1,6 +1,6 @@
 {
   "name": "scoperun",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Start with Claude Code in 12 questions, from what your app does to how it looks. An interview in Claude Code that writes SCOPE.md and shows it on a local page.",
   "scripts": {
     "build": "tsc",

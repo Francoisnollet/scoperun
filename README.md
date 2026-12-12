@@ -14,7 +14,7 @@ scoperun runs a short interview inside Claude Code, writes your `SCOPE.md`, then
 
 ## How to use it
 
-In Claude Code, inside your (new) project folder, type:
+In Claude Code, type:
 
 ```
 run npx scoperun
@@ -24,8 +24,9 @@ That's it. Claude then:
 
 1. asks you 12 simple questions, one at a time: what your app does first, how it looks last (click-to-answer when possible, "I don't know" is always fine);
 2. restates your project and checks it with you;
-3. writes `SCOPE.md` at the root of your project;
-4. opens your spec on a local page, with **Download as PDF**, **Download SCOPE.md** and a **Copy** button for each build step.
+3. writes `SCOPE.md` in your project folder (if Claude Code was opened somewhere else, Claude offers to create that folder first);
+4. opens your spec on a local page, with **Download as PDF**, **Download SCOPE.md** and a **Copy** button for each build step;
+5. offers to run startrun for you, then tells you how to start step 1.
 
 Each build step has 5 lines: goal, what Claude does, what you need first, not in this step, and what you check. One reusable prompt works for every step: paste it, Claude does that step and nothing else, and offers to guide you if something is missing (software, account, key).
 
@@ -46,6 +47,8 @@ Details: [Claude Code docs](https://code.claude.com/docs/en/overview).
 **scoperun** (say what you want) → **startrun** (set how Claude works with you, before coding) → build step by step → **shiprun** (check before going live).
 **diagrun** is there if you feel you're burning through tokens.
 
+Each one starts the same way, in Claude Code: `run npx scoperun`, `run npx startrun`, `run npx shiprun`, `run npx diagrun`.
+
 - [startrun](https://github.com/Francoisnollet/startrun) · [shiprun](https://github.com/Francoisnollet/shiprun) · [diagrun](https://github.com/Francoisnollet/diagrun)
 
 ## Commands
@@ -61,7 +64,7 @@ Details: [Claude Code docs](https://code.claude.com/docs/en/overview).
 
 ## Privacy
 
-100% local. The page is served on `127.0.0.1` only, checks the `Host` header (DNS-rebinding protection), reads only your spec file, makes no outgoing request, and stops on its own when you close the tab.
+On your computer, 100% local. The page is served on `127.0.0.1` only, checks the `Host` header (DNS-rebinding protection), reads only your spec file, makes no outgoing request, and stops on its own when you close the tab. In claude.ai, the interview runs on Claude's computer in the cloud, like any claude.ai conversation.
 
 ## Develop
 

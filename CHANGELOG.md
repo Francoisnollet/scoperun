@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 — 2026-12
+
+- README (English and French) brought up to date: start from anywhere, project folder created if needed, startrun offered at the end, one command per tool, claude.ai note on privacy. No code change.
+
 ## 0.1.1 — 2026-12
 
 - Exact commands everywhere: "run npx startrun", "run npx shiprun", "run npx diagrun" (in SCOPE.md, in the journey band and in the final message).
