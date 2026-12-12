@@ -1,0 +1,68 @@
+# scoperun
+
+[![tests](https://github.com/Francoisnollet/scoperun/actions/workflows/ci.yml/badge.svg)](https://github.com/Francoisnollet/scoperun/actions/workflows/ci.yml) [![npm](https://img.shields.io/npm/v/scoperun)](https://www.npmjs.com/package/scoperun)
+
+**Start with Claude Code in 12 questions, from what your app does to how it looks.**
+
+Before you ask Claude to code, take the time to say what you expect from it.
+
+scoperun runs a short interview inside Claude Code, writes your `SCOPE.md`, then shows it on a local page you can download as a PDF. Made for people who are new to Claude Code and have never written a spec.
+
+[Version française](README.fr.md)
+
+![The spec page](docs/screenshot.png)
+
+## How to use it
+
+In Claude Code, inside your (new) project folder, type:
+
+```
+run npx scoperun
+```
+
+That's it. Claude then:
+
+1. asks you 12 simple questions, one at a time: what your app does first, how it looks last (click-to-answer when possible, "I don't know" is always fine);
+2. restates your project and checks it with you;
+3. writes `SCOPE.md` at the root of your project;
+4. opens your spec on a local page, with **Download as PDF**, **Download SCOPE.md** and a **Copy** button for each build step.
+
+Each build step has 5 lines: goal, what Claude does, what you need first, not in this step, and what you check. One reusable prompt works for every step: open a new conversation, paste it, Claude does that step and nothing else.
+
+scoperun writes no code. You decide; Claude builds — afterwards, one step at a time.
+
+## The allrun family
+
+**scoperun** (say what you want) → **startrun** (set how Claude works with you, before coding) → build step by step → **shiprun** (check before going live).
+**diagrun** is there if you feel you're burning through tokens.
+
+- [startrun](https://github.com/Francoisnollet/startrun) · [shiprun](https://github.com/Francoisnollet/shiprun) · [diagrun](https://github.com/Francoisnollet/diagrun)
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `npx scoperun` | Prints the interview guide for Claude Code. In a regular terminal, tells you to run it from Claude Code instead. |
+| `npx scoperun --lang fr\|en` | Guide language (default: your system language). |
+| `npx scoperun show [file]` | Opens the spec page (default: `SCOPE.md`). |
+| `npx scoperun --guide` | Prints the guide even in a terminal. |
+| `npx scoperun --file` | Writes the guide to `.scoperun/guide.md` instead of printing it. |
+
+## Privacy
+
+100% local. The page is served on `127.0.0.1` only, checks the `Host` header (DNS-rebinding protection), reads only your spec file, makes no outgoing request, and stops on its own when you close the tab.
+
+## Develop
+
+No runtime dependency: `marked` is vendored in `src/vendor/`, the fonts in `src/page/fonts/` (OFL).
+
+```
+npm install       # dev tools only (TypeScript, vitest)
+npm test          # build + tests
+```
+
+Try a local copy without publishing: in Claude Code, ask `run node "<path>/scoperun/bin/scoperun.js"`. The guide then tells Claude to use that same path for `show` and `--lang`.
+
+Example specs live in `fixtures/specs/`.
+
+Built with Claude Code. MIT license.

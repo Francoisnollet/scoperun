@@ -1,0 +1,49 @@
+{
+  "name": "scoperun",
+  "version": "0.1.0",
+  "description": "Start with Claude Code in 12 questions, from what your app does to how it looks. An interview in Claude Code that writes SCOPE.md and shows it on a local page.",
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && vitest run",
+    "prepublishOnly": "npm test"
+  },
+  "keywords": [
+    "claude-code",
+    "spec",
+    "specification",
+    "vibe-coding",
+    "beginners",
+    "allrun"
+  ],
+  "author": "Francoisnollet",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "type": "module",
+  "bin": {
+    "scoperun": "bin/scoperun.js"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "src/guide",
+    "src/template",
+    "src/page",
+    "CHANGELOG.md",
+    "src/vendor"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Francoisnollet/scoperun.git"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "homepage": "https://github.com/Francoisnollet/scoperun#readme",
+  "bugs": {
+    "url": "https://github.com/Francoisnollet/scoperun/issues"
+  }
+}
