@@ -62,7 +62,7 @@ describe('les deux guides', () => {
   it('restent courts (< 1 500 tokens, estimation caractères / 4)', () => {
     expect(fr.length / 4).toBeLessThan(1500);
     expect(en.length / 4).toBeLessThan(1500);
-    expect(buildGuideOutput('fr').length / 4).toBeLessThan(2000);
+    expect(buildGuideOutput('fr', '2030-01-01', 'npx scoperun').length / 4).toBeLessThan(2000);
   });
   it('pointent vers la bonne autre langue', () => {
     expect(fr).toContain('npx scoperun --lang en');
