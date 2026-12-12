@@ -2,10 +2,11 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { buildGuideOutput, HUMAN_MESSAGE, PLAN_B_LINE } from './guide.js';
 import { detectLang, normalizeLang, type Lang } from './lang.js';
 import { show, serve } from './show.js';
+import { exportPage } from './export.js';
 import { VERSION } from '../paths.js';
 
 export interface ParsedArgs {
-  command: 'guide' | 'show' | 'serve' | 'version' | 'help';
+  command: 'guide' | 'show' | 'export' | 'serve' | 'version' | 'help';
   lang: Lang | null;
   forceGuide: boolean;
   toFile: boolean;
@@ -18,6 +19,7 @@ export function parseArgs(argv: string[]): ParsedArgs {
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === 'show') out.command = 'show';
+    else if (a === 'export') out.command = 'export';
     else if (a === '__serve') out.command = 'serve';
     else if (a === '--version' || a === '-v') out.command = 'version';
     else if (a === '--help' || a === '-h') out.command = 'help';
@@ -27,7 +29,7 @@ export function parseArgs(argv: string[]): ParsedArgs {
     else if (a === '--port') out.port = Number(argv[++i]);
     else if (a === '--lang') out.lang = normalizeLang(argv[++i]);
     else if (a.startsWith('--lang=')) out.lang = normalizeLang(a.slice(7));
-    else if (out.command === 'show' && !a.startsWith('-') && !out.file) out.file = a;
+    else if ((out.command === 'show' || out.command === 'export') && !a.startsWith('-') && !out.file) out.file = a;
   }
   return out;
 }
@@ -37,6 +39,7 @@ const HELP = `scoperun ${VERSION}
   npx scoperun              guide d'entretien pour Claude Code / interview guide for Claude Code
   npx scoperun --lang fr|en langue du guide / guide language
   npx scoperun show [file]  ouvre la page de la spec / open the spec page (default: SCOPE.md)
+  npx scoperun export [file] enregistre la page dans scope.html, sans serveur / save the page as scope.html, no server
   npx scoperun --guide      affiche le guide même dans un terminal / print the guide even in a terminal
   npx scoperun --file       écrit le guide dans .scoperun/guide.md / write the guide to .scoperun/guide.md
   npx scoperun --version
@@ -72,6 +75,12 @@ export async function main(argv: string[]): Promise<void> {
   const args = parseArgs(argv);
   if (args.command === 'serve') {
     serve(args.file!, args.port!, args.lang ?? 'fr');
+    return;
+  }
+  if (args.command === 'export') {
+    const r = exportPage(args.file, args.lang ?? detectLang());
+    process.stdout.write(r.out);
+    process.exitCode = r.code;
     return;
   }
   if (args.command === 'show') {

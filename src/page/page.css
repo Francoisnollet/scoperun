@@ -120,6 +120,19 @@ a:hover { color: var(--sky); }
 .step .name a { text-decoration: none; }
 .step .name a:hover { text-decoration: underline; }
 .step .when { color: var(--muted); font-size: 14px; }
+.step .cmd { grid-column: 1 / -1; margin-top: 8px; font-size: 13.5px; color: var(--muted); }
+.step .cmd code, .if-needed code {
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 13px;
+  background: #EEF4F5; color: var(--navy); padding: 2px 7px; border-radius: 6px; white-space: nowrap;
+}
+.install {
+  margin: 18px 0 0; padding: 14px 18px; background: #fff;
+  border: 2px solid var(--navy); border-radius: var(--radius); box-shadow: 4px 4px 0 var(--sky);
+}
+.install h2 { text-transform: none; letter-spacing: 0; font-size: 18px; color: var(--navy); margin: 0 0 6px; }
+.install p, .install li { font-size: 15px; margin: 4px 0; }
+.install ul { padding-left: 1.2em; margin: 6px 0; }
+.install code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 13px; background: #EEF4F5; padding: 1px 6px; border-radius: 5px; overflow-wrap: anywhere; }
 .if-needed { margin: 14px 0 0; font-size: 15px; color: var(--muted); }
 .if-needed strong { color: var(--navy); }
 
@@ -145,8 +158,6 @@ a:hover { color: var(--sky); }
 .sec p, .sec li { max-width: 72ch; }
 .sec ul, .sec ol { padding-left: 1.4em; }
 .sec li { margin: 4px 0; }
-.sec li:has(> input[type="checkbox"]) { list-style: none; margin-left: -1.4em; }
-input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--navy); vertical-align: -3px; margin-right: 6px; cursor: pointer; }
 .sec blockquote {
   margin: 16px 0; padding: 12px 16px;
   background: var(--cream); border: 2px solid var(--navy); border-radius: var(--radius); box-shadow: var(--shadow);

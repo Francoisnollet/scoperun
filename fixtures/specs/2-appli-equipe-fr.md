@@ -21,16 +21,16 @@ Pour notre équipe de six personnes. Aujourd'hui on utilise un fichier Excel par
 4. La responsable valide ou refuse la demande.
 
 ## 3. Ce que l'outil doit faire
-- [ ] Se connecter avec un lien envoyé par e-mail (sans mot de passe)
-- [ ] Afficher un calendrier mensuel des absences
-- [ ] Ajouter, modifier et annuler une demande
-- [ ] Permettre à la responsable de valider ou refuser
-- [ ] Limiter l'accès aux six membres de l'équipe
+- Se connecter avec un lien envoyé par e-mail (sans mot de passe)
+- Afficher un calendrier mensuel des absences
+- Ajouter, modifier et annuler une demande
+- Permettre à la responsable de valider ou refuser
+- Limiter l'accès aux six membres de l'équipe
 
 ## 4. Informations gardées et données personnelles
 Les noms, adresses e-mail et dates d'absence de chaque collègue sont gardés en ligne. Le motif est facultatif et visible seulement par la responsable.
 
-> **Clés et données sensibles** — Lance startrun avant l'étape 1, ton projet en a besoin.
+> **Clés et données sensibles** — Lance startrun avant l'étape 1, ton projet en a besoin. Dans Claude Code, tape : lance npx startrun
 
 ## 5. Services extérieurs
 - Envoi d'e-mails (pour le lien de connexion).
@@ -52,7 +52,7 @@ Sobre et pro, lisible d'un coup d'œil. Une couleur par personne dans le calendr
 
 ## 10. Étapes de construction
 
-> Une étape par conversation. Si Claude consomme beaucoup, lance diagrun.
+> Conseil : tape `/clear` entre deux étapes, Claude repart de ta spec et consomme moins. Si Claude consomme beaucoup, tape : lance npx diagrun
 
 ### Étape 1 — Le calendrier
 - Objectif : tu vois un calendrier du mois avec des absences d'exemple.
@@ -100,20 +100,21 @@ Sobre et pro, lisible d'un coup d'œil. Une couleur par personne dans le calendr
   - chaque collègue a sa couleur, lisible sur mon écran de bureau.
 
 ## 11. Questions à trancher
-- [ ] Next.js et Supabase *(proposé par Claude)*
-- [ ] Qui peut voir le motif d'une absence ?
-- [ ] Hébergement : sur internet ou seulement au bureau ? *(proposé par Claude : internet, avec accès limité)*
+- Next.js et Supabase *(proposé par Claude)*
+- Qui peut voir le motif d'une absence ?
+- Hébergement : sur internet ou seulement au bureau ? *(proposé par Claude : internet, avec accès limité)*
 
-## 12. Prompt pour chaque étape
+## 12. Comment lancer chaque étape
 
-Ouvre une nouvelle conversation, colle ce prompt et remplace [N] par le numéro de l'étape.
+Dans Claude Code, colle ce prompt en remplaçant [N] par le numéro de l'étape (pour l'étape 2 : « Fais uniquement l'étape 2 »). Sur la page, le bouton « Copier » de chaque étape le fait pour toi.
 
 ```text
 Lis SCOPE.md en entier. Fais uniquement l'étape [N], rien d'autre.
 Avant de commencer, vérifie que les logiciels nécessaires sont installés (commande de version).
-S'il en manque un, explique-moi simplement comment l'installer et attends que ce soit fait.
+S'il en manque un, propose de me guider pas à pas pour l'installer sur mon ordinateur, une action à la fois, et attends ma confirmation.
+Si une chose de « Ce qu'il te faut avant » manque (compte, clé, fichier), propose de me guider pour l'obtenir.
+Pour une clé, dis-moi où la coller (fichier .env) : ne me demande jamais de te l'envoyer dans la conversation.
 Respecte la ligne « Pas dans cette étape ».
-Si une chose de « Ce qu'il te faut avant » manque, demande-la-moi avant de commencer.
 Garde une apparence simple tant qu'on n'est pas à l'étape « Habillage ».
 À la fin, montre-moi comment faire les vérifications de « Tu vérifies ».
 ```

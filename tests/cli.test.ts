@@ -62,7 +62,8 @@ describe('les deux guides', () => {
   it('restent courts (< 1 500 tokens, estimation caractères / 4)', () => {
     expect(fr.length / 4).toBeLessThan(1500);
     expect(en.length / 4).toBeLessThan(1500);
-    expect(buildGuideOutput('fr', '2030-01-01', 'npx scoperun').length / 4).toBeLessThan(2000);
+    // Guide + SCOPE.md template, as Claude receives it.
+    expect(buildGuideOutput('fr', '2030-01-01', 'npx scoperun').length / 4).toBeLessThan(2200);
   });
   it('pointent vers la bonne autre langue', () => {
     expect(fr).toContain('npx scoperun --lang en');
@@ -104,5 +105,18 @@ describe('commande à rappeler dans le guide', () => {
     expect(out).not.toContain('npx scoperun');
     expect(out).toContain('node "C:/x/bin/scoperun.js" show');
     expect(out).toContain('node "C:/x/bin/scoperun.js" --lang en');
+  });
+});
+
+describe('dossier du projet et fin', () => {
+  it.each(['fr', 'en'] as const)('guide %s : dossier à créer si besoin, deux variantes de fin, /clear', (lang) => {
+    const g = readGuide(lang);
+    expect(g).toMatch(/dossier courant est vide|current folder is empty/);
+    expect(g).toMatch(/\[Dossier courant\]|\[Current folder\]/);
+    expect(g).toMatch(/\[Dossier créé\]|\[Created folder\]/);
+    expect(g).toContain('/clear');
+    expect(g).not.toMatch(/nouvelle fenêtre|new window/);
+    expect(g).toContain('npx scoperun export');
+    expect(g).toContain('claude.ai');
   });
 });

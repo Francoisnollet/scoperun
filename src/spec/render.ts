@@ -6,7 +6,6 @@ import { parseSpec, type SpecMeta } from './parse.js';
 
 export const LINKS = {
   github: (tool: string) => `https://github.com/Francoisnollet/${tool}`,
-  allrun: 'https://allrun.be',
 };
 
 const FAVICON = 'data:image/svg+xml,' + encodeURIComponent(
@@ -38,9 +37,10 @@ function makeMarked(): Marked {
       html(token: Tokens.HTML | Tokens.Tag) {
         return escapeHtml(token.text);
       },
-      // Task-list boxes stay clickable (visual only, not saved).
-      checkbox({ checked }: Tokens.Checkbox) {
-        return `<input type="checkbox"${checked ? ' checked' : ''}> `;
+      // No checkboxes: ticking one on the page would change nothing, which misleads beginners.
+      // Older specs written with "- [ ]" show as plain bullets.
+      checkbox() {
+        return '';
       },
     },
   });
@@ -156,12 +156,19 @@ export function renderSpec(markdown: string, fallbackLang: Lang = 'fr'): Rendere
 }
 
 /** Full standalone page. Raw markdown is embedded so download works even if the server has stopped. */
-export function renderPage(markdown: string, opts: { fileName?: string; fallbackLang?: Lang } = {}): string {
+export function renderPage(markdown: string, opts: { fileName?: string; fallbackLang?: Lang; standalone?: boolean } = {}): string {
   const spec = renderSpec(markdown, opts.fallbackLang);
   const t = strings(spec.meta.langue);
-  const css = readFileSync(asset('page', 'page.css'), 'utf8')
+  let css = readFileSync(asset('page', 'page.css'), 'utf8')
     .replaceAll('__PDF_FOOTER__', t.pdfFooter.replace(/"/g, '\\"'))
     .replaceAll('__PAGE__', t.page);
+  if (opts.standalone) {
+    // One file that opens anywhere (double-click, e-mail): fonts go inside as data URLs.
+    css = css.replace(/url\("\/fonts\/((?:mono)?\d{3})\.woff2"\)/g, (_, w: string) => {
+      const file = w === 'mono700' ? 'space-mono-700.woff2' : `space-grotesk-${w}.woff2`;
+      return `url("data:font/woff2;base64,${readFileSync(asset('page', 'fonts', file)).toString('base64')}")`;
+    });
+  }
   const js = readFileSync(asset('page', 'page.js'), 'utf8');
   const shell = readFileSync(asset('page', 'page.html'), 'utf8');
 
@@ -170,10 +177,11 @@ export function renderPage(markdown: string, opts: { fileName?: string; fallback
         <span class="dot" aria-hidden="true">${state === 'done' ? '✓' : ''}</span>
         <span class="name">${link ? `<a href="${LINKS.github(name)}" target="_blank" rel="noopener">${name}</a>` : escapeHtml(name)}</span>
         <span class="when">${escapeHtml(when)}</span>
+        ${link ? `<span class="cmd">${escapeHtml(t.typeLabel)} <code>${escapeHtml(t.cmd.replace('{tool}', name))}</code></span>` : ''}
       </li>`;
 
   const journey = [
-    tool('scoperun', t.done, 'done'),
+    tool('scoperun', t.done, 'done', false),
     tool('startrun', t.startrunWhen, 'next'),
     tool(t.buildName, t.buildWhen, 'later', false),
     spec.meta.mise_en_ligne ? tool('shiprun', t.shiprunWhen, 'later') : '',
@@ -190,7 +198,11 @@ export function renderPage(markdown: string, opts: { fileName?: string; fallback
       const hint = s.kind === 'questions' ? `<p class="hint">${escapeHtml(t.openQuestionsHint)}</p>` : '';
       const stepButton = (n: number) => spec.prompt === null ? ''
         : `<button class="btn small copy-prompt" type="button" data-step="${n}">${escapeHtml(t.copyStepPrompt.replace('{n}', String(n)))}</button>`;
-      const html = s.html.replace(/__STEP_BUTTON_(\d+)__/g, (_, n: string) => stepButton(Number(n)));
+      let html = s.html.replace(/__STEP_BUTTON_(\d+)__/g, (_, n: string) => stepButton(Number(n)));
+      if (s.kind === 'prompt' && spec.prompt !== null) {
+        // On the page, no [N] to replace by hand: a plain how-to, the step 1 prompt, and one button per step.
+        html = `<p>${escapeHtml(t.howTo)}</p><pre><code>${escapeHtml(spec.prompt.split('[N]').join('1'))}</code></pre>`;
+      }
       const copy = s.kind === 'prompt' && spec.prompt !== null && spec.steps.length
         ? `<div class="step-buttons">${spec.steps.map((st) => `<button class="btn small ghost copy-prompt" type="button" data-step="${st.number}">${escapeHtml(t.stepLabel)} ${st.number}</button>`).join('')}</div>`
         : '';
@@ -218,7 +230,7 @@ export function renderPage(markdown: string, opts: { fileName?: string; fallback
     JOURNEY: journey,
     IF_NEEDED: escapeHtml(t.ifNeeded),
     DIAGRUN_LINE: escapeHtml(t.diagrunLine),
-    DIAGRUN_URL: LINKS.github('diagrun'),
+    DIAGRUN_CMD: escapeHtml(t.cmd.replace('{tool}', 'diagrun')),
     TOC_TITLE: escapeHtml(t.toc),
     TOC: toc,
     SECTIONS: sectionsHtml,
@@ -228,15 +240,16 @@ export function renderPage(markdown: string, opts: { fileName?: string; fallback
     PROMPT_DISABLED: spec.prompt === null ? ' disabled' : '',
     STEP_OPTIONS: spec.steps.map((st) => `<option value="${st.number}">${escapeHtml(t.stepLabel)} ${st.number}</option>`).join('') || `<option value="1">${escapeHtml(t.stepLabel)} 1</option>`,
     STEP_SELECT_LABEL: escapeHtml(t.stepSelectLabel),
-    VERSION: escapeHtml(spec.meta.scoperun || VERSION),
+    VERSION: escapeHtml(VERSION),
     LOCAL: escapeHtml(t.local),
     GITHUB_URL: LINKS.github('scoperun'),
-    ALLRUN_CTA: escapeHtml(t.allrunCta),
-    ALLRUN_URL: LINKS.allrun,
     PDF_FOOTER: escapeHtml(t.pdfFooter),
     CSS: css,
     JS: js,
     FAVICON: FAVICON,
+    INSTALL: opts.standalone
+      ? `<section class="install" aria-labelledby="install-title"><h2 id="install-title">${escapeHtml(t.installTitle)}</h2>${t.installHtml}</section>`
+      : '',
     DATA: JSON.stringify(data).replace(/</g, '\\u003c'),
   };
   return shell.replace(/\{\{(\w+)\}\}/g, (_, k: string) => (k in fill ? fill[k] : ''));

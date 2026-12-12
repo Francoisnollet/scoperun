@@ -27,9 +27,19 @@ That's it. Claude then:
 3. writes `SCOPE.md` at the root of your project;
 4. opens your spec on a local page, with **Download as PDF**, **Download SCOPE.md** and a **Copy** button for each build step.
 
-Each build step has 5 lines: goal, what Claude does, what you need first, not in this step, and what you check. One reusable prompt works for every step: open a new conversation, paste it, Claude does that step and nothing else.
+Each build step has 5 lines: goal, what Claude does, what you need first, not in this step, and what you check. One reusable prompt works for every step: paste it, Claude does that step and nothing else, and offers to guide you if something is missing (software, account, key).
 
 scoperun writes no code. You decide; Claude builds — afterwards, one step at a time.
+
+## No Claude Code yet?
+
+You can run the interview in claude.ai too: type "run npx scoperun". You'll get `SCOPE.md` and `scope.html` (your spec page, double-click to open). To build, you then need Claude Code on your computer:
+
+- easiest: the Claude app for Windows or Mac, "Code" tab (paid plan);
+- or in a terminal: Windows (PowerShell) `irm https://claude.ai/install.ps1 | iex`, Mac and Linux `curl -fsSL https://claude.ai/install.sh | bash`;
+- also install [Node.js](https://nodejs.org) (LTS): scoperun, startrun and the other tools run with `npx`, which needs it.
+
+Details: [Claude Code docs](https://code.claude.com/docs/en/overview).
 
 ## The allrun family
 
@@ -45,6 +55,7 @@ scoperun writes no code. You decide; Claude builds — afterwards, one step at a
 | `npx scoperun` | Prints the interview guide for Claude Code. In a regular terminal, tells you to run it from Claude Code instead. |
 | `npx scoperun --lang fr\|en` | Guide language (default: your system language). |
 | `npx scoperun show [file]` | Opens the spec page (default: `SCOPE.md`). |
+| `npx scoperun export [file]` | Saves the page as `scope.html`, one file that opens without a server (used in claude.ai). |
 | `npx scoperun --guide` | Prints the guide even in a terminal. |
 | `npx scoperun --file` | Writes the guide to `.scoperun/guide.md` instead of printing it. |
 

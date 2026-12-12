@@ -10,7 +10,7 @@
   "buildWhen": "étape par étape",
   "shiprunWhen": "avant la mise en ligne",
   "ifNeeded": "En cas de besoin",
-  "diagrunLine": "Tu as l'impression de brûler tes tokens ? Lance",
+  "diagrunLine": "Tu as l'impression de brûler tes tokens ? Tape :",
   "toc": "Sommaire",
   "downloadPdf": "Télécharger en PDF",
   "downloadMd": "Télécharger SCOPE.md",
@@ -19,12 +19,16 @@
   "copied": "Copié",
   "pdfHint": "Dans la fenêtre d'impression, choisis « Enregistrer en PDF ».",
   "local": "100 % local : rien n'a quitté ton ordinateur.",
-  "allrunCta": "Tu veux qu'on t'aide à construire ?",
-  "openQuestionsHint": "À trancher par toi avant de lancer l'étape 1.",
+  "openQuestionsHint": "Pour trancher, dis à Claude ce que tu choisis : il met ta spec à jour.",
   "noSpecTitle": "Pas encore de spec",
   "untitled": "Mon projet",
   "copyStepPrompt": "Copier le prompt de l'étape {n}",
   "stepLabel": "Étape",
   "stepSelectLabel": "Choisir l'étape",
-  "copiedStep": "Prompt de l'étape {n} copié. Colle-le dans une nouvelle conversation Claude Code."
+  "copiedStep": "Prompt de l'étape {n} copié. Colle-le dans une nouvelle conversation Claude Code.",
+  "typeLabel": "Tape :",
+  "cmd": "lance npx {tool}",
+  "howTo": "Dans Claude Code, colle le prompt de l'étape que tu veux lancer, puis envoie. Les boutons ci-dessous copient le bon prompt. Voici celui de l'étape 1 :",
+  "installTitle": "Pas encore Claude Code ?",
+  "installHtml": "<p>Pour construire ton projet, il te faut Claude Code sur ton ordinateur.</p><ul><li><strong>Le plus simple</strong> : l'application Claude pour Windows ou Mac, onglet « Code » (abonnement payant).</li><li><strong>Dans un terminal</strong> : sous Windows (PowerShell) <code>irm https://claude.ai/install.ps1 | iex</code>, sur Mac et Linux <code>curl -fsSL https://claude.ai/install.sh | bash</code>.</li><li><strong>Installe aussi Node.js</strong> (<a href=\"https://nodejs.org\" target=\"_blank\" rel=\"noopener\">nodejs.org</a>, version LTS) : startrun et les autres outils en ont besoin.</li></ul><p>Ensuite : crée un dossier pour ton projet, mets-y SCOPE.md, ouvre Claude Code dedans, tape <code>lance npx startrun</code>, puis colle le prompt de l'étape 1. Détails : <a href=\"https://code.claude.com/docs/en/overview\" target=\"_blank\" rel=\"noopener\">documentation de Claude Code</a>.</p>"
 }

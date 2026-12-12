@@ -27,9 +27,19 @@ C'est tout. Ensuite, Claude :
 3. écrit `SCOPE.md` à la racine de ton projet ;
 4. ouvre ta spec sur une page locale, avec **Télécharger en PDF**, **Télécharger SCOPE.md** et un bouton **Copier** pour chaque étape de construction.
 
-Chaque étape tient en 5 lignes : objectif, ce que Claude fait, ce qu'il te faut avant, ce qui n'est pas dans cette étape, et ce que tu vérifies. Un seul prompt sert pour toutes les étapes : tu ouvres une nouvelle conversation, tu le colles, et Claude fait cette étape et rien d'autre.
+Chaque étape tient en 5 lignes : objectif, ce que Claude fait, ce qu'il te faut avant, ce qui n'est pas dans cette étape, et ce que tu vérifies. Un seul prompt sert pour toutes les étapes : tu le colles, Claude fait cette étape et rien d'autre, et propose de te guider s'il manque quelque chose (logiciel, compte, clé).
 
 scoperun n'écrit aucun code. C'est toi qui décides ; Claude construit ensuite, une étape à la fois.
+
+## Pas encore Claude Code ?
+
+Tu peux aussi faire l'entretien dans claude.ai : tape « lance npx scoperun ». Tu récupères `SCOPE.md` et `scope.html` (la page de ta spec, à ouvrir d'un double-clic). Pour construire, il te faut ensuite Claude Code sur ton ordinateur :
+
+- le plus simple : l'application Claude pour Windows ou Mac, onglet « Code » (abonnement payant) ;
+- ou dans un terminal : Windows (PowerShell) `irm https://claude.ai/install.ps1 | iex`, Mac et Linux `curl -fsSL https://claude.ai/install.sh | bash` ;
+- installe aussi [Node.js](https://nodejs.org) (version LTS) : scoperun, startrun et les autres outils se lancent avec `npx`, qui en a besoin.
+
+Détails : [documentation de Claude Code](https://code.claude.com/docs/en/overview).
 
 ## La famille allrun
 
@@ -45,6 +55,7 @@ scoperun n'écrit aucun code. C'est toi qui décides ; Claude construit ensuite,
 | `npx scoperun` | Affiche le guide d'entretien pour Claude Code. Dans un terminal classique, t'indique de le lancer depuis Claude Code. |
 | `npx scoperun --lang fr\|en` | Langue du guide (par défaut : celle de ton ordinateur). |
 | `npx scoperun show [fichier]` | Ouvre la page de la spec (par défaut : `SCOPE.md`). |
+| `npx scoperun export [fichier]` | Enregistre la page dans `scope.html`, un fichier qui s'ouvre sans serveur (utilisé dans claude.ai). |
 | `npx scoperun --guide` | Affiche le guide même dans un terminal. |
 | `npx scoperun --file` | Écrit le guide dans `.scoperun/guide.md` au lieu de l'afficher. |
 

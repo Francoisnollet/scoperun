@@ -33,7 +33,8 @@
   <h2 id="journey-title">{{JOURNEY_TITLE}}</h2>
   <ol class="steps">{{JOURNEY}}
   </ol>
-  <p class="if-needed"><strong>{{IF_NEEDED}}</strong> · {{DIAGRUN_LINE}} <a href="{{DIAGRUN_URL}}" target="_blank" rel="noopener">diagrun</a>.</p>
+  {{INSTALL}}
+  <p class="if-needed"><strong>{{IF_NEEDED}}</strong> · {{DIAGRUN_LINE}} <code>{{DIAGRUN_CMD}}</code></p>
 </section>
 
 <div class="layout">
@@ -51,7 +52,6 @@
 <footer class="site-footer">
   <p class="footer-mark"><span class="wordmark small" role="img" aria-label="scoperun"><span class="wm-word" aria-hidden="true">scope</span><span class="wm-run" aria-hidden="true">run</span></span></p>
   <p>scoperun v{{VERSION}} · {{LOCAL}} · <a href="{{GITHUB_URL}}" target="_blank" rel="noopener">GitHub</a></p>
-  <p class="cta">{{ALLRUN_CTA}} <a href="{{ALLRUN_URL}}" target="_blank" rel="noopener">→ allrun</a></p>
 </footer>
 <div class="print-footer" aria-hidden="true">{{PDF_FOOTER}}</div>
 

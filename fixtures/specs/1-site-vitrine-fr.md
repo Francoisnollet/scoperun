@@ -21,17 +21,17 @@ Pour mes futurs élèves, surtout des gens du coin qui cherchent un cours d'essa
 4. Il voit un message de confirmation et reçoit un e-mail.
 
 ## 3. Ce que l'outil doit faire
-- [ ] Afficher une page d'accueil avec 6 photos et un texte de présentation
-- [ ] Afficher la liste des cours (titre, jour, heure, prix)
-- [ ] Proposer un formulaire de demande de cours d'essai
-- [ ] M'envoyer chaque demande par e-mail
-- [ ] Envoyer un e-mail de confirmation à l'élève
-- [ ] S'afficher correctement sur téléphone
+- Afficher une page d'accueil avec 6 photos et un texte de présentation
+- Afficher la liste des cours (titre, jour, heure, prix)
+- Proposer un formulaire de demande de cours d'essai
+- M'envoyer chaque demande par e-mail
+- Envoyer un e-mail de confirmation à l'élève
+- S'afficher correctement sur téléphone
 
 ## 4. Informations gardées et données personnelles
 Le formulaire recueille un nom et une adresse e-mail. Rien n'est stocké sur le site : les demandes arrivent seulement dans ma boîte mail.
 
-> **Clés et données sensibles** — Lance startrun avant l'étape 1, ton projet en a besoin.
+> **Clés et données sensibles** — Lance startrun avant l'étape 1, ton projet en a besoin. Dans Claude Code, tape : lance npx startrun
 
 ## 5. Services extérieurs
 - Envoi d'e-mails (pour les demandes et les confirmations).
@@ -55,7 +55,7 @@ Chaleureux, avec les couleurs de la terre cuite. Léa aime le site de l'atelier 
 
 ## 10. Étapes de construction
 
-> Une étape par conversation. Si Claude consomme beaucoup, lance diagrun.
+> Conseil : tape `/clear` entre deux étapes, Claude repart de ta spec et consomme moins. Si Claude consomme beaucoup, tape : lance npx diagrun
 
 ### Étape 1 — La page d'accueil
 - Objectif : le site existe sur ton ordinateur et montre l'atelier.
@@ -101,23 +101,24 @@ Chaleureux, avec les couleurs de la terre cuite. Léa aime le site de l'atelier 
 - Pas dans cette étape : de nouvelles pages ou fonctions.
 - Tu vérifies :
   - j'ouvre le site sur mon téléphone, je vois mon logo et les couleurs choisies.
-- Avant de mettre en ligne : lance shiprun.
+- Avant de mettre en ligne, tape : lance npx shiprun
 
 ## 11. Questions à trancher
-- [ ] Astro pour fabriquer le site *(proposé par Claude)*
-- [ ] Netlify pour l'héberger gratuitement *(proposé par Claude)*
-- [ ] Quel nom de domaine (adresse du site) ?
+- Astro pour fabriquer le site *(proposé par Claude)*
+- Netlify pour l'héberger gratuitement *(proposé par Claude)*
+- Quel nom de domaine (adresse du site) ?
 
-## 12. Prompt pour chaque étape
+## 12. Comment lancer chaque étape
 
-Ouvre une nouvelle conversation, colle ce prompt et remplace [N] par le numéro de l'étape.
+Dans Claude Code, colle ce prompt en remplaçant [N] par le numéro de l'étape (pour l'étape 2 : « Fais uniquement l'étape 2 »). Sur la page, le bouton « Copier » de chaque étape le fait pour toi.
 
 ```text
 Lis SCOPE.md en entier. Fais uniquement l'étape [N], rien d'autre.
 Avant de commencer, vérifie que les logiciels nécessaires sont installés (commande de version).
-S'il en manque un, explique-moi simplement comment l'installer et attends que ce soit fait.
+S'il en manque un, propose de me guider pas à pas pour l'installer sur mon ordinateur, une action à la fois, et attends ma confirmation.
+Si une chose de « Ce qu'il te faut avant » manque (compte, clé, fichier), propose de me guider pour l'obtenir.
+Pour une clé, dis-moi où la coller (fichier .env) : ne me demande jamais de te l'envoyer dans la conversation.
 Respecte la ligne « Pas dans cette étape ».
-Si une chose de « Ce qu'il te faut avant » manque, demande-la-moi avant de commencer.
 Garde une apparence simple tant qu'on n'est pas à l'étape « Habillage ».
 À la fin, montre-moi comment faire les vérifications de « Tu vérifies ».
 ```

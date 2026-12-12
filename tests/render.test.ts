@@ -20,6 +20,8 @@ describe('fixtures au gabarit', () => {
     expect(md).toContain('diagrun');
     expect(md.includes('shiprun')).toBe(meta.mise_en_ligne);
     expect(/startrun avant|startrun before/i.test(md)).toBe(meta.donnees_sensibles);
+    expect(md).not.toContain('- [ ]');
+    expect(md).toMatch(/(lance|run) npx diagrun/);
     expect(md).not.toMatch(/<[a-z][^>]*>|\(seulement si|\(only if/);
     expect(md).toMatch(/### (Étape|Step) \d+ — (Habillage|Dressing it up)\n(?![\s\S]*### (Étape|Step))/);
   });
@@ -46,6 +48,8 @@ describe('étapes de construction', () => {
     expect(spec.prompt).toBe(tpl.prompt);
     expect(spec.steps.map((s) => s.number)).toEqual(spec.steps.map((_, i) => i + 1));
     expect(spec.prompt).toMatch(/vérifie que les logiciels|check that the required software/);
+    expect(spec.prompt).toMatch(/propose de me guider pas à pas|offer to guide me step by step/);
+    expect(spec.prompt).toMatch(/ne me demande jamais de te l'envoyer|never ask me to send it/);
   });
   it.each(all)('%s : l\'étape 1 commence par la mise en place du projet', (name) => {
     const md = fixture(name);
@@ -57,6 +61,9 @@ describe('étapes de construction', () => {
     for (const n of [1, 2, 3, 4]) expect(html).toContain(`Copier le prompt de l&#39;étape ${n}`);
     expect(html).toContain('<select id="step-select"');
     expect((html.match(/<option value="/g) || []).length).toBe(4);
+    const s12 = html.slice(html.indexOf('id="s12"'));
+    expect(s12.slice(0, s12.indexOf('</section>'))).not.toContain('[N]');
+    expect(html).toContain('Fais uniquement l&#39;étape 1, rien d&#39;autre.');
   });
 });
 
@@ -74,8 +81,11 @@ describe('page', () => {
   it('startrun, diagrun et allrun toujours présents ; mention PDF', () => {
     const html = renderPage(fixture('2-appli-equipe-fr.md'));
     expect(html).toContain('github.com/Francoisnollet/startrun');
-    expect(html).toContain('github.com/Francoisnollet/diagrun');
-    expect(html).toContain('allrun.be');
+    expect(html).not.toContain('allrun.be');
+    expect(html).not.toContain('Pas encore Claude Code');
+    expect(html).toContain('<code>lance npx startrun</code>');
+    expect(html).toContain('<code>lance npx diagrun</code>');
+    expect(html).not.toContain('<input');
     expect(html).toContain('Cadré avec scoperun · allrun');
   });
   it('le HTML brut de la spec n\'est jamais exécuté', () => {

@@ -10,7 +10,7 @@
   "buildWhen": "step by step",
   "shiprunWhen": "before going live",
   "ifNeeded": "If needed",
-  "diagrunLine": "Feel like you're burning through tokens? Run",
+  "diagrunLine": "Feel like you're burning through tokens? Type:",
   "toc": "Contents",
   "downloadPdf": "Download as PDF",
   "downloadMd": "Download SCOPE.md",
@@ -19,12 +19,16 @@
   "copied": "Copied",
   "pdfHint": "In the print window, choose \"Save as PDF\".",
   "local": "100% local: nothing left your computer.",
-  "allrunCta": "Want help building it?",
-  "openQuestionsHint": "For you to settle before starting step 1.",
+  "openQuestionsHint": "To settle one, tell Claude what you choose: it updates your spec.",
   "noSpecTitle": "No spec yet",
   "untitled": "My project",
   "copyStepPrompt": "Copy the step {n} prompt",
   "stepLabel": "Step",
   "stepSelectLabel": "Choose the step",
-  "copiedStep": "Step {n} prompt copied. Paste it into a new Claude Code conversation."
+  "copiedStep": "Step {n} prompt copied. Paste it into a new Claude Code conversation.",
+  "typeLabel": "Type:",
+  "cmd": "run npx {tool}",
+  "howTo": "In Claude Code, paste the prompt of the step you want to start, then send it. The buttons below copy the right prompt. Here is the one for step 1:",
+  "installTitle": "No Claude Code yet?",
+  "installHtml": "<p>To build your project, you need Claude Code on your computer.</p><ul><li><strong>Easiest</strong>: the Claude app for Windows or Mac, \"Code\" tab (paid plan).</li><li><strong>In a terminal</strong>: on Windows (PowerShell) <code>irm https://claude.ai/install.ps1 | iex</code>, on Mac and Linux <code>curl -fsSL https://claude.ai/install.sh | bash</code>.</li><li><strong>Also install Node.js</strong> (<a href=\"https://nodejs.org\" target=\"_blank\" rel=\"noopener\">nodejs.org</a>, LTS version): startrun and the other tools need it.</li></ul><p>Then: create a folder for your project, put SCOPE.md in it, open Claude Code there, type <code>run npx startrun</code>, then paste the step 1 prompt. Details: <a href=\"https://code.claude.com/docs/en/overview\" target=\"_blank\" rel=\"noopener\">Claude Code docs</a>.</p>"
 }
